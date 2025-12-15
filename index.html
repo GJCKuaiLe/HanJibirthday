@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐！</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 5em;
+            margin: 0;
+            text-shadow: 0 0 20px rgba(255,255,255,0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #e60073, 0 0 40px #e60073; }
+            to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6; }
+        }
+
+        p {
+            font-size: 2em;
+            margin: 20px;
+            animation: fadeIn 3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .cake {
+            font-size: 10em;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cake">🎂</div>
+        <h1>祝韩纪大美女生日快乐！</h1>
+        <p>愿你新的一岁光芒四射，梦想成真！</p>
+        <p>幸福、健康、与詹于坤爱情满满！✨</p>
+    </div>
+
+    <div class="fireworks" id="fireworks"></div>
+
+    <script>
+        // 简单烟花效果
+        const fireworks = document.getElementById('fireworks');
+        function createFirework() {
+            const fw = document.createElement('div');
+            fw.style.position = 'absolute';
+            fw.style.width = '10px';
+            fw.style.height = '10px';
+            fw.style.background = 'white';
+            fw.style.borderRadius = '50%';
+            fw.style.pointerEvents = 'none';
+            fw.style.left = Math.random() * 100 + 'vw';
+            fw.style.top = '100vh';
+            fw.style.animation = 'shoot 2s ease-out forwards';
+
+            fireworks.appendChild(fw);
+
+            setTimeout(() => {
+                explode(fw);
+            }, 1800);
+
+            setTimeout(() => {
+                fireworks.removeChild(fw);
+            }, 3000);
+        }
+
+        function explode(center) {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = '6px';
+                particle.style.height = '6px';
+                particle.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+                particle.style.borderRadius = '50%';
+                particle.style.left = '5px';
+                particle.style.top = '5px';
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 5 + 5;
+                particle.style.animation = `explodeParticle 1.5s ease-out forwards`;
+
+                particle.style.setProperty('--dx', Math.cos(angle) * velocity + 'px');
+                particle.style.setProperty('--dy', Math.sin(angle) * velocity + 'px');
+
+                center.appendChild(particle);
+
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 1500);
+            }
+        }
+
+        setInterval(createFirework, 800);
+
+        // 添加CSS动画
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shoot {
+                0% { transform: translateY(0); opacity: 1; }
+                100% { transform: translateY(-100vh); opacity: 0; }
+            }
+
+            @keyframes explodeParticle {
+                0% { transform: translate(0,0); opacity: 1; }
+                100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
